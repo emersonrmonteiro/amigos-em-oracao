@@ -2602,10 +2602,18 @@
         let msg =
           appData.config?.mensagemWhatsApp ||
           "🙏 {DATA}\n\nOração do Dia: {ORACAO}\n\n{LINK_SITE}";
+        const oracao = [
+          appData.hinodia?.referencia,
+          appData.hinodia?.numero,
+          appData.hinodia?.titulo,
+        ]
+          .filter(Boolean)
+          .join(" - ");
+
         msg = msg
           .replace("{DATA}", appData.data || "")
-          .replace("{ORACAO}", appData.intercedidoDia || "")
-          .replace("{ORADOR}", appData.orador || "")
+          .replace("{ORACAO}", oracao || "")
+          .replace("{ORADOR}", appData.intercedidoDia || "")
           .replace("{REPRESENTACAO}", appData.representacao || "")
           .replace(
             "{LINK_YOUTUBE}",
