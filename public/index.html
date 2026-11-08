@@ -65,6 +65,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="reunidos.js"></script>
     <style>
       * {
         transition:
@@ -198,6 +199,13 @@
           >
             Bíblia
           </button>
+          <button
+            onclick="switchTab('reunidos')"
+            id="nav-reunidos"
+            class="px-4 py-2 rounded-xl transition-all text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-300"
+          >
+            Reunidos
+          </button>
         </nav>
 
         <!-- Admin dropdown -->
@@ -322,6 +330,13 @@
           class="px-3.5 py-1.5 rounded-xl whitespace-nowrap bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
         >
           Bíblia
+        </button>
+        <button
+          onclick="switchTab('reunidos')"
+          id="mnav-reunidos"
+          class="px-3.5 py-1.5 rounded-xl whitespace-nowrap bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+        >
+          Reunidos
         </button>
       </div>
 
@@ -599,7 +614,7 @@
             </div>
           </div>
 
-          <!-- Card: Todos em Oração Por -->
+          <!-- Card: Amigos em Oração Por -->
           <div
             id="card-todos-oracao-container"
             class="lg:col-span-2 glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-md flex flex-col justify-between relative overflow-hidden group"
@@ -615,9 +630,9 @@
               <div class="flex items-center justify-between">
                 <span
                   class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 uppercase tracking-wider"
-                  ><i data-lucide="heart-handshake" class="w-4 h-4"></i> Todos
-                  em oração por</span
-                >
+                  ><i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                  Amigos em oração por
+                </span>
                 <span
                   class="text-xs font-bold text-slate-400 pr-8"
                   id="intercedido-date"
@@ -652,19 +667,11 @@
                 />
               </div>
               <div>
-                <label class="block text-xs font-semibold mb-1">Data</label
-                ><input
-                  type="text"
-                  id="edit-intercedido-date"
-                  class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
-                />
-              </div>
-              <div>
                 <label class="block text-xs font-semibold mb-1"
                   >Texto de Representação / Motivo</label
                 ><textarea
                   id="edit-intercedido-rep"
-                  rows="3"
+                  rows="5"
                   class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
                 ></textarea>
               </div>
@@ -686,6 +693,71 @@
           </div>
         </div>
 
+        <!-- Amigos em Oração -->
+        <div
+          class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-md space-y-6"
+        >
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-4"
+          >
+            <div>
+              <h3
+                class="font-rounded font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2"
+              >
+                <span
+                  class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 uppercase tracking-wider"
+                >
+                  <i data-lucide="heart-handshake" class="w-4 h-4"> </i>
+                  Amigos em oração
+                </span>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                <span id="intercedido-lista-frase"
+                  >Amigos que estão orando.</span
+                >
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                onclick="adicionarIntercedido()"
+                class="admin-only hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1"
+              >
+                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Adicionar
+              </button>
+              <button
+                onclick="rodarListaIntercedidos()"
+                class="admin-only hidden px-3.5 py-2 rounded-xl bg-amber-500 text-slate-900 font-bold text-xs hover:bg-amber-400 transition-all flex items-center gap-1"
+              >
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Rodar Lista
+              </button>
+              <button
+                onclick="ordenarListaIntercedidosAlfa()"
+                class="admin-only hidden px-3.5 py-2 rounded-xl bg-amber-500 text-slate-900 font-bold text-xs hover:bg-amber-400 transition-all flex items-center gap-1"
+              >
+                <i data-lucide="arrow-down-a-z" class="w-3.5 h-3.5"></i> Ordem
+                Alfabética
+              </button>
+              <div class="relative w-full sm:w-56">
+                <i
+                  data-lucide="search"
+                  class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                ></i>
+                <input
+                  type="text"
+                  id="search-nomes"
+                  oninput="renderListaNomes()"
+                  placeholder="Buscar nome..."
+                  class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            id="lista-nomes-container"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[500px] overflow-y-auto p-2"
+          ></div>
+        </div>
+
         <!-- Seção de Pedidos -->
         <div class="space-y-6 pt-6">
           <div
@@ -696,7 +768,7 @@
                 class="font-rounded font-extrabold text-2xl text-slate-900 dark:text-white flex items-center gap-2"
               >
                 <i data-lucide="list-checks" class="w-6 h-6 text-brand-500"></i
-                ><span>Pedidos de Oração da Comunidade</span>
+                ><span>Pedidos de Oração</span>
               </h3>
               <p class="text-xs text-slate-500 dark:text-slate-400">
                 Junte-se à intercessão. Clique em "Estou orando" para apoiar
@@ -946,6 +1018,21 @@
                     >Necessita Milagre</span
                   ></label
                 >
+                <label class="flex items-center gap-2 cursor-pointer"
+                  ><input
+                    type="checkbox"
+                    id="form-gratidao"
+                    onchange="
+                      document.getElementById('form-tipo').value = this.checked
+                        ? 'gratidao'
+                        : 'pedido'
+                    "
+                    class="w-4 h-4 rounded text-emerald-500 focus:ring-emerald-500"
+                  /><span
+                    class="font-bold text-emerald-600 dark:text-emerald-400"
+                    >Gratidão</span
+                  ></label
+                >
               </div>
               <div class="pt-2 flex justify-end">
                 <button
@@ -1041,65 +1128,6 @@
           <div
             id="grupos-grid"
             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-          ></div>
-        </div>
-
-        <!-- Lista de Intercedidos -->
-        <div
-          class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-md space-y-6"
-        >
-          <div
-            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-4"
-          >
-            <div>
-              <h3
-                class="font-rounded font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2"
-              >
-                <i data-lucide="users" class="w-5 h-5 text-brand-500"></i
-                ><span>Lista de Intercedidos</span>
-              </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">
-                Ordene e interceda pela lista da nossa comunidade.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button
-                onclick="adicionarIntercedido()"
-                class="admin-only hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1"
-              >
-                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Adicionar
-              </button>
-              <button
-                onclick="rodarListaIntercedidos()"
-                class="admin-only hidden px-3.5 py-2 rounded-xl bg-amber-500 text-slate-900 font-bold text-xs hover:bg-amber-400 transition-all flex items-center gap-1"
-              >
-                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Rodar Lista
-              </button>
-              <button
-                onclick="ordenarListaIntercedidosAlfa()"
-                class="admin-only hidden px-3.5 py-2 rounded-xl bg-amber-500 text-slate-900 font-bold text-xs hover:bg-amber-400 transition-all flex items-center gap-1"
-              >
-                <i data-lucide="arrow-down-a-z" class="w-3.5 h-3.5"></i> Ordem
-                Alfabética
-              </button>
-              <div class="relative w-full sm:w-56">
-                <i
-                  data-lucide="search"
-                  class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-                ></i>
-                <input
-                  type="text"
-                  id="search-nomes"
-                  oninput="renderListaNomes()"
-                  placeholder="Buscar nome..."
-                  class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
-                />
-              </div>
-            </div>
-          </div>
-          <div
-            id="lista-nomes-container"
-            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[500px] overflow-y-auto p-2"
           ></div>
         </div>
       </section>
@@ -1241,6 +1269,139 @@
           </div>
         </div>
       </section>
+
+      <!-- TAB 5: REUNIDOS — áudio/vídeo P2P (WebRTC + Firebase) -->
+      <section id="tab-reunidos" class="tab-content hidden space-y-6">
+        <!-- LOBBY (antes de entrar) -->
+        <div id="reunidos-lobby" class="space-y-6">
+          <div
+            class="glass-card rounded-3xl p-6 sm:p-10 border border-slate-200/80 dark:border-slate-800 shadow-lg text-center space-y-5"
+          >
+            <div
+              class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-brand-600 to-brand-400 flex items-center justify-center text-white text-3xl shadow-lg shadow-brand-500/30"
+            >
+              🤝
+            </div>
+            <h2
+              class="font-rounded font-black text-2xl sm:text-3xl text-slate-900 dark:text-white"
+            >
+              Reunidos
+            </h2>
+            <p
+              class="text-sm sm:text-base text-slate-500 dark:text-slate-400 max-w-xl mx-auto"
+            >
+              Reúna-se em oração com seus irmãos. Entre na sala, ative o
+              microfone e a câmera para conversar e se verem em tempo real.
+            </p>
+
+            <div class="max-w-sm mx-auto space-y-3 text-left">
+              <label
+                class="block text-xs font-bold text-slate-600 dark:text-slate-300"
+                >Seu nome</label
+              >
+              <input
+                type="text"
+                id="reunidos-nome"
+                maxlength="40"
+                placeholder="Ex: Maria Santos"
+                class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"
+              />
+              <button
+                id="reunidos-entrar"
+                class="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-brand-500 to-purple-600 hover:from-brand-600 hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-brand-500/20 active:scale-95 transition-all"
+              >
+                <i data-lucide="log-in" class="w-4 h-4"></i>
+                <span>Entrar na Sala</span>
+              </button>
+              <p
+                id="reunidos-preview-count"
+                class="text-center text-xs font-semibold text-brand-600 dark:text-brand-300 pt-1"
+              >
+                Verificando quem está na sala...
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="glass-card rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-start gap-3 text-xs text-slate-500 dark:text-slate-400 max-w-2xl mx-auto"
+          >
+            <i
+              data-lucide="shield-check"
+              class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"
+            ></i>
+            <p>
+              O áudio e o vídeo passam <strong>diretamente</strong> entre vocês
+              (P2P), sem servidor intermediário. A câmera e o microfone só ficam
+              ativos enquanto você estiver nesta aba. Saia da sala ou troque de
+              menu para desligar a câmera.
+            </p>
+          </div>
+        </div>
+
+        <!-- SALA (depois de entrar) -->
+        <div id="reunidos-room" class="hidden space-y-5">
+          <div
+            class="glass-card rounded-3xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3"
+          >
+            <div class="flex items-center gap-2.5">
+              <span
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20"
+              >
+                <span
+                  class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"
+                ></span>
+                AO VIVO
+              </span>
+              <span
+                id="reunidos-count"
+                class="text-xs font-bold text-slate-500 dark:text-slate-400"
+                >1 participante</span
+              >
+            </div>
+            <button
+              id="reunidos-sair"
+              class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs shadow-md transition-all active:scale-95"
+            >
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              Sair da Sala
+            </button>
+          </div>
+
+          <div
+            id="reunidos-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+          >
+            <div
+              id="reunidos-empty"
+              class="reunidos-empty"
+              style="display: none"
+            >
+              Aguardando outros irmãos entrarem... Compartilhe este menu para
+              convidar alguém! 🙏
+            </div>
+          </div>
+
+          <!-- Barra de controles -->
+          <div
+            class="glass-card rounded-3xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-md flex items-center justify-center gap-3 sticky bottom-4"
+          >
+            <button
+              id="reunidos-mic"
+              class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-600 hover:bg-slate-700 text-white font-bold text-xs transition-all active:scale-95"
+            >
+              <i data-lucide="mic" class="w-4 h-4 btn-icon"></i>
+              <span class="btn-label">Mic ligado</span>
+            </button>
+            <button
+              id="reunidos-cam"
+              class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-600 hover:bg-slate-700 text-white font-bold text-xs transition-all active:scale-95"
+            >
+              <i data-lucide="video" class="w-4 h-4 btn-icon"></i>
+              <span class="btn-label">Câmera on</span>
+            </button>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- FOOTER -->
@@ -1378,6 +1539,259 @@
       </div>
     </div>
 
+    <!-- MODAL: COMENTÁRIOS E PEDIDOS RELACIONADOS -->
+    <div
+      id="modal-comentarios"
+      class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-sm hidden transition-all"
+      onclick="fecharComentarios(event)"
+    >
+      <div
+        class="glass-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col max-h-[85vh]"
+        onclick="event.stopPropagation()"
+      >
+        <!-- Header -->
+        <div
+          class="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800 shrink-0"
+        >
+          <div>
+            <h3
+              class="font-rounded font-bold text-base text-slate-900 dark:text-white flex items-center gap-2"
+            >
+              <i
+                data-lucide="message-circle"
+                class="w-5 h-5 text-brand-500"
+              ></i>
+              <span>Comentários e Relacionados</span>
+            </h3>
+            <p
+              id="modal-coment-pedido-info"
+              class="text-xs text-slate-400 mt-0.5"
+            ></p>
+          </div>
+          <button
+            onclick="fecharComentarios()"
+            class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Lista de comentários + pedidos relacionados -->
+        <div
+          id="comentarios-lista"
+          class="flex-1 overflow-y-auto p-4 space-y-3"
+        ></div>
+
+        <!-- Ações: comentar ou criar pedido de gratidão -->
+        <div
+          class="shrink-0 border-t border-slate-200 dark:border-slate-800 p-4 space-y-3"
+        >
+          <!-- Novo comentário -->
+          <div class="flex items-start gap-2">
+            <textarea
+              id="comentario-novo-texto"
+              rows="2"
+              placeholder="Escreva um comentário, encorajamento ou oração..."
+              class="flex-1 px-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"
+            ></textarea>
+            <button
+              onclick="enviarComentario()"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs transition-all active:scale-95 shrink-0 self-end"
+            >
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              Enviar
+            </button>
+          </div>
+
+          <!-- Criar pedido/agradecimento vinculado -->
+          <div>
+            <button
+              onclick="toggleFormGratidaoVinculado()"
+              class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-xs border border-emerald-500/20 transition-all"
+            >
+              <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+              Criar pedido/agradecimento relacionado
+            </button>
+            <div
+              id="form-gratidao-vinculado"
+              class="hidden mt-3 space-y-2.5 border border-emerald-500/20 rounded-2xl p-3 bg-emerald-500/5"
+            >
+              <!-- Row 1: Solicitante + Nome -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 mb-1"
+                    >Seu Nome (Solicitante)</label
+                  >
+                  <input
+                    type="text"
+                    id="grat-de"
+                    placeholder="Ex: Maria Santos"
+                    class="w-full px-2.5 py-1.5 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 mb-1"
+                    >Nome de quem precisa de Oração</label
+                  >
+                  <input
+                    type="text"
+                    id="grat-nome"
+                    placeholder="Ex: João da Silva"
+                    class="w-full px-2.5 py-1.5 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  />
+                </div>
+              </div>
+              <!-- Row 2: Tipo + Parentesco -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 mb-1"
+                    >Tipo</label
+                  >
+                  <select
+                    id="grat-tipo"
+                    class="w-full px-2.5 py-1.5 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  >
+                    <option value="gratidao">Agradecimento / Gratidão</option>
+                    <option value="pedido">Pedido de Oração</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 mb-1"
+                    >Parentesco / Detalhe</label
+                  >
+                  <input
+                    type="text"
+                    id="grat-detalhe"
+                    placeholder="Ex: amigo, irmão"
+                    class="w-full px-2.5 py-1.5 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  />
+                </div>
+              </div>
+              <!-- Row 3: Grupo -->
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-1"
+                  >Grupo de Oração</label
+                >
+                <select
+                  id="grat-grupo"
+                  class="w-full px-2.5 py-1.5 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                >
+                  <option value="Geral">Geral</option>
+                </select>
+              </div>
+              <!-- Row 4: Motivo -->
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-1"
+                  >Motivo / Descrição</label
+                >
+                <textarea
+                  id="grat-texto"
+                  rows="2"
+                  placeholder="Descreva o motivo..."
+                  class="w-full px-2.5 py-1.5 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500 resize-none"
+                ></textarea>
+              </div>
+              <!-- Row 5: Imagem -->
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-1"
+                  >Imagem (opcional)</label
+                >
+                <div
+                  id="grat-image-dropzone"
+                  onclick="document.getElementById('grat-imagem').click()"
+                  class="relative cursor-pointer flex items-center justify-center gap-2 w-full px-3 py-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 transition-all text-slate-400 text-[10px] font-semibold"
+                >
+                  <i
+                    data-lucide="image-plus"
+                    class="w-4 h-4 text-emerald-400 shrink-0"
+                  ></i>
+                  <span>Clique para selecionar uma imagem</span>
+                  <input
+                    type="file"
+                    id="grat-imagem"
+                    accept="image/*"
+                    class="hidden"
+                    onchange="previewGratImage(this)"
+                  />
+                </div>
+                <div id="grat-image-preview" class="hidden mt-2 relative">
+                  <img
+                    id="grat-image-preview-img"
+                    src=""
+                    alt="Prévia"
+                    class="w-full max-h-32 object-cover rounded-xl border border-slate-200 dark:border-slate-700"
+                  />
+                  <button
+                    type="button"
+                    onclick="limparImagemGrat()"
+                    class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-md hover:bg-rose-600 transition-all"
+                    title="Remover imagem"
+                  >
+                    <i data-lucide="x" class="w-3 h-3"></i>
+                  </button>
+                </div>
+              </div>
+              <!-- Row 6: Checkboxes -->
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <label class="flex items-center gap-1.5 cursor-pointer"
+                  ><input
+                    type="checkbox"
+                    id="grat-urgente"
+                    class="w-3.5 h-3.5 rounded text-brand-500 focus:ring-brand-500"
+                  /><span class="text-[10px] font-bold text-rose-500"
+                    >Pedido Urgente</span
+                  ></label
+                >
+                <label class="flex items-center gap-1.5 cursor-pointer"
+                  ><input
+                    type="checkbox"
+                    id="grat-milagre"
+                    class="w-3.5 h-3.5 rounded text-brand-500 focus:ring-brand-500"
+                  /><span class="text-[10px] font-bold text-amber-500"
+                    >Necessita Milagre</span
+                  ></label
+                >
+                <label class="flex items-center gap-1.5 cursor-pointer"
+                  ><input
+                    type="checkbox"
+                    id="grat-gratidao-check"
+                    onchange="
+                      document.getElementById('grat-tipo').value = this.checked
+                        ? 'gratidao'
+                        : 'pedido'
+                    "
+                    class="w-3.5 h-3.5 rounded text-emerald-500 focus:ring-emerald-500"
+                    checked
+                  /><span
+                    class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400"
+                    >Gratidão</span
+                  ></label
+                >
+              </div>
+              <!-- Ações -->
+              <div class="flex gap-2 justify-end pt-1">
+                <button
+                  type="button"
+                  onclick="toggleFormGratidaoVinculado()"
+                  class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onclick="salvarGratidaoVinculada()"
+                  class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all"
+                >
+                  <i data-lucide="check" class="w-3.5 h-3.5 inline mr-1"></i
+                  >Salvar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- JAVASCRIPT DA APLICAÇÃO -->
     <script>
       // ─── ESTADO GLOBAL ────────────────────────────────────────────────────────
@@ -1457,8 +1871,107 @@
         return videoId ? `https://www.youtube.com/embed/${videoId}` : url;
       }
 
+      // Formata a data de criação (_criadoEm) como referência relativa em
+      // dias/semanas. Retorna { texto, tooltip } ou null se não houver data.
+      function formatarDataRelativa(criado) {
+        if (!criado) return null;
+        const dataCriacao = new Date(criado);
+        if (isNaN(dataCriacao.getTime())) return null;
+
+        const agora = new Date();
+        const hoje = new Date(
+          agora.getFullYear(),
+          agora.getMonth(),
+          agora.getDate(),
+        );
+        const criacaoSemHora = new Date(
+          dataCriacao.getFullYear(),
+          dataCriacao.getMonth(),
+          dataCriacao.getDate(),
+        );
+
+        const diffDias = Math.floor((hoje - criacaoSemHora) / 86400000);
+        const dataFormatada = dataCriacao.toLocaleDateString("pt-BR", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        });
+
+        let texto;
+        let mostrarTooltip = true;
+
+        if (diffDias <= 0) {
+          texto = "criado hoje";
+        } else if (diffDias === 1) {
+          texto = "criado ontem";
+        } else if (diffDias <= 6) {
+          texto = `criado a ${diffDias} dias`;
+        } else if (diffDias <= 13) {
+          texto = "criado semana passada";
+        } else if (diffDias <= 20) {
+          texto = "criado a 2 semanas";
+        } else if (diffDias <= 27) {
+          texto = "criado a 3 semanas";
+        } else {
+          // Mais de um mês: exibe a data diretamente
+          texto = `criado em ${dataFormatada}`;
+          mostrarTooltip = false;
+        }
+
+        return {
+          texto,
+          tooltip: mostrarTooltip ? dataFormatada : "",
+        };
+      }
+
+      // Migração única: garante que todo pedido tem um 'id' e converte
+      // pedidoRelacionadoIndex (índice de posição, frágil) para pedidoPaiId
+      // (id estável). Roda a cada carga mas só escreve quando há alterações.
+      function migrarIdsPedidos() {
+        const pedidos = appData.pedidos;
+        if (!Array.isArray(pedidos) || !pedidos.length) return;
+        let alterado = false;
+
+        // 1ª passagem: garante que todo pedido tem um id único
+        pedidos.forEach((p) => {
+          if (p && !p.id) {
+            p.id = gerarId();
+            alterado = true;
+          }
+        });
+
+        // 2ª passagem: converte pedidoRelacionadoIndex → pedidoPaiId
+        pedidos.forEach((p) => {
+          if (p && p.pedidoRelacionadoIndex != null && !p.pedidoPaiId) {
+            const pai = pedidos[p.pedidoRelacionadoIndex];
+            if (pai?.id) {
+              p.pedidoPaiId = pai.id;
+              delete p.pedidoRelacionadoIndex;
+              alterado = true;
+            }
+          }
+        });
+
+        if (alterado) {
+          salvarNoBanco("pedidos", pedidos);
+        }
+      }
+
       function salvarNoBanco(path, value) {
         if (dbRef) dbRef.child(path).set(value);
+      }
+
+      // Gera um id único para cada pedido (usa crypto.randomUUID quando disponível)
+      function gerarId() {
+        if (typeof crypto !== "undefined" && crypto.randomUUID) {
+          return crypto.randomUUID();
+        }
+        return (
+          "id-" +
+          Date.now().toString(36) +
+          "-" +
+          Math.random().toString(36).slice(2, 9)
+        );
       }
 
       // ─── FIREBASE ────────────────────────────────────────────────────────────
@@ -1483,6 +1996,17 @@
                 dbRef
                   .child("config/visualizacoes")
                   .transaction((v) => (v || 0) + 1);
+              }
+              // Migra pedidos antigos: garante id em cada pedido e converte
+              // pedidoRelacionadoIndex (posição) → pedidoPaiId (id estável).
+              migrarIdsPedidos();
+              // Garante que intercedidoDia seja sempre o 1º da lista
+              if (
+                appData.lista?.length &&
+                appData.intercedidoDia !== appData.lista[0]
+              ) {
+                appData.intercedidoDia = appData.lista[0];
+                salvarNoBanco("intercedidoDia", appData.intercedidoDia);
               }
               renderAll();
             }
@@ -1577,30 +2101,41 @@
 
       // ─── NAVEGAÇÃO ───────────────────────────────────────────────────────────
       function switchTab(tabName) {
+        // Ao sair da aba Reunidos, encerra a sala (desliga câmera/mic)
+        const reuniosVisivel =
+          document.getElementById("tab-reunidos") &&
+          !document.getElementById("tab-reunidos").classList.contains("hidden");
+        if (reuniosVisivel && tabName !== "reunidos" && window.Reunidos) {
+          window.Reunidos.onClose();
+        }
+
         document
           .querySelectorAll(".tab-content")
           .forEach((el) => el.classList.add("hidden"));
         document.getElementById(`tab-${tabName}`)?.classList.remove("hidden");
-        ["inicio", "motivos", "grupos", "biblia"].forEach((name) => {
-          const d = document.getElementById(`nav-${name}`);
-          const m = document.getElementById(`mnav-${name}`);
-          if (name === tabName) {
-            d &&
-              (d.className =
-                "px-4 py-2 rounded-xl transition-all text-brand-600 dark:text-brand-300 bg-white dark:bg-slate-800 shadow-sm font-bold");
-            m &&
-              (m.className =
-                "px-3.5 py-1.5 rounded-xl whitespace-nowrap bg-brand-500 text-white font-bold");
-          } else {
-            d &&
-              (d.className =
-                "px-4 py-2 rounded-xl transition-all text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-300 font-semibold");
-            m &&
-              (m.className =
-                "px-3.5 py-1.5 rounded-xl whitespace-nowrap bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold");
-          }
-        });
+        ["inicio", "motivos", "grupos", "biblia", "reunidos"].forEach(
+          (name) => {
+            const d = document.getElementById(`nav-${name}`);
+            const m = document.getElementById(`mnav-${name}`);
+            if (name === tabName) {
+              d &&
+                (d.className =
+                  "px-4 py-2 rounded-xl transition-all text-brand-600 dark:text-brand-300 bg-white dark:bg-slate-800 shadow-sm font-bold");
+              m &&
+                (m.className =
+                  "px-3.5 py-1.5 rounded-xl whitespace-nowrap bg-brand-500 text-white font-bold");
+            } else {
+              d &&
+                (d.className =
+                  "px-4 py-2 rounded-xl transition-all text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-300 font-semibold");
+              m &&
+                (m.className =
+                  "px-3.5 py-1.5 rounded-xl whitespace-nowrap bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold");
+            }
+          },
+        );
         if (tabName === "biblia") renderLivrosBiblia();
+        if (tabName === "reunidos" && window.Reunidos) window.Reunidos.onOpen();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -1700,19 +2235,41 @@
         if (eL) eL.value = hino.link || "";
       }
 
+      // O nome exibido como "intercedido do dia" é sempre o 1º da lista.
       function renderTodosOracao() {
+        const nomeIntercedido =
+          appData.lista?.[0] || appData.intercedidoDia || "";
         const nEl = document.getElementById("intercedido-nome");
         const dEl = document.getElementById("intercedido-date");
         const rEl = document.getElementById("intercedido-representacao");
-        if (nEl) nEl.innerText = appData.intercedidoDia || "";
-        if (dEl) dEl.innerText = appData.data || "";
+        if (nEl) nEl.innerText = nomeIntercedido;
+        // A data exibida é sempre a data atual do sistema (somente visualização)
+        if (dEl)
+          dEl.innerText = new Date().toLocaleDateString("pt-BR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+          });
         if (rEl) rEl.innerText = appData.representacao || "";
+        const fraseEl = document.getElementById("intercedido-lista-frase");
+        if (fraseEl)
+          fraseEl.innerText = nomeIntercedido
+            ? `Amigos que estão orando por ${nomeIntercedido}.`
+            : "Amigos que estão orando.";
         const eN = document.getElementById("edit-intercedido-nome");
-        const eD = document.getElementById("edit-intercedido-date");
         const eR = document.getElementById("edit-intercedido-rep");
-        if (eN) eN.value = appData.intercedidoDia || "";
-        if (eD) eD.value = appData.data || "";
+        if (eN) eN.value = nomeIntercedido;
         if (eR) eR.value = appData.representacao || "";
+      }
+
+      // Mantém "intercedidoDia" sincronizado com o 1º nome da lista no banco.
+      function sincronizarIntercedidoDia() {
+        const primeiro = appData.lista?.[0] || "";
+        if (appData.intercedidoDia !== primeiro) {
+          appData.intercedidoDia = primeiro;
+          salvarNoBanco("intercedidoDia", primeiro);
+        }
+        renderTodosOracao();
       }
 
       function renderFooter() {
@@ -1763,16 +2320,11 @@
           salvarNoBanco("hinodia", appData.hinodia);
           renderOracaoDia();
         } else if (type === "todos-oracao") {
-          appData.intercedidoDia =
-            document.getElementById("edit-intercedido-nome")?.value || "";
-          appData.data =
-            document.getElementById("edit-intercedido-date")?.value || "";
           appData.representacao =
             document.getElementById("edit-intercedido-rep")?.value || "";
-          salvarNoBanco("intercedidoDia", appData.intercedidoDia);
-          salvarNoBanco("data", appData.data);
           salvarNoBanco("representacao", appData.representacao);
-          renderTodosOracao();
+          // intercedidoDia é sempre o 1º da lista
+          sincronizarIntercedidoDia();
         }
         toggleCardEdit(type);
         showToast("Card atualizado com sucesso!");
@@ -1818,6 +2370,108 @@
         renderPedidos();
       }
 
+      // Gera o HTML de view + edit de um único pedido (pai ou filho).
+      // isFilho=true suprime os controles de arrastar e lixeira (filho move com o pai).
+      function buildPedidoSection(p, realIndex, isFilho = false) {
+        const isGratidao = p.tipo === "gratidao" || p.agradecimento;
+        const dataRel = formatarDataRelativa(p._criadoEm);
+        const dataRelHtml = dataRel
+          ? `<p class="text-[11px] text-slate-400 font-medium"${dataRel.tooltip ? ` title="${escapeHtml(dataRel.tooltip)}"` : ""}>${escapeHtml(dataRel.texto)}</p>`
+          : "";
+        return `
+          <div id="pedido-${realIndex}-view" class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${!isGratidao && !p.urgente && !p.milagre ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-brand-500/10 text-brand-600 dark:text-brand-300 border border-brand-500/20">PEDIDO</span>' : ""}
+                ${isGratidao ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">GRATIDÃO</span>' : ""}
+                ${p.urgente ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">URGENTE</span>' : ""}
+                ${p.milagre ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">MILAGRE</span>' : ""}
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="toggleCardEdit('pedido-${realIndex}')" class="admin-only hidden p-1.5 text-slate-400 hover:text-brand-500 transition rounded-xl bg-slate-100 dark:bg-slate-800"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
+                ${isFilho ? "" : '<span class="admin-only hidden cursor-grab text-slate-400 hover:text-slate-600 p-1.5"><i data-lucide="grip-vertical" class="w-4 h-4"></i></span>'}
+                <button onclick="moverParaLixeiraPedido(${realIndex})" class="admin-only hidden p-1.5 text-slate-400 hover:text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <div>
+              ${dataRelHtml}
+              <h4 class="font-rounded font-bold text-xl text-slate-900 dark:text-white">${escapeHtml(p.nome || "Anônimo")}</h4>
+              ${p.de ? `<p class="text-xs text-slate-400 font-medium">Pedido por: <strong>${escapeHtml(p.de)}</strong>${p.detalhe ? ` (${escapeHtml(p.detalhe)})` : ""}</p>` : ""}
+            </div>
+            <div class="space-y-2">
+              <p class="text-base font-semibold text-brand-600 dark:text-brand-300">${escapeHtml(p.pedido || "")}</p>
+              ${p.descricao ? `<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(p.descricao)}</p>` : ""}
+            </div>
+            ${
+              p.imagem
+                ? `
+            <div class="mt-2 flex justify-center items-center h-[40rem] mx-auto bg-slate-100 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden cursor-pointer hover:opacity-90 transition-opacity" onclick="openLightbox('${escapeHtml(p.imagem)}')" title="Ver imagem completa">
+              <img src="${escapeHtml(p.imagem)}" alt="Imagem do pedido" class="h-full w-full object-contain" />
+            </div>`
+                : ""
+            }
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
+              <span class="text-slate-400 font-medium">${escapeHtml(p.grupo || "Geral")}</span>
+              <div class="flex items-center gap-2">
+                <button onclick="abrirComentarios(${realIndex})" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-500/10 text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-300 font-bold border border-slate-200 dark:border-slate-700 transition-all active:scale-95" title="Ver comentários e pedidos relacionados">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  ${(p.comentarios?.length || 0) > 0 ? `<span class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-brand-500 text-white text-[9px] font-black flex items-center justify-center">${p.comentarios.length}</span>` : ""}
+                </button>
+                <button onclick="alternarOracaoPedido(${realIndex})" class="flex items-center gap-2 px-4 py-2 rounded-xl ${p.userPrayed ? "bg-emerald-600 text-white font-bold" : "bg-brand-500/10 hover:bg-brand-500/20 text-brand-600 dark:text-brand-300 font-bold border border-brand-500/20"} transition-all active:scale-95">
+                  <span class="text-base">🙏</span><span>${p.userPrayed ? "Orando" : "Estou orando"} (${p.oracoes || 0})</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="pedido-${realIndex}-edit" class="hidden space-y-4">
+            <h4 class="font-bold text-lg text-brand-600 dark:text-brand-300 flex items-center gap-2"><i data-lucide="edit" class="w-4 h-4"></i> Editar Pedido</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block text-xs font-semibold mb-1">Nome</label><input type="text" id="edit-p-nome-${realIndex}" value="${escapeHtml(p.nome || "")}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"></div>
+              <div><label class="block text-xs font-semibold mb-1">Solicitante</label><input type="text" id="edit-p-de-${realIndex}" value="${escapeHtml(p.de || "")}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"></div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Tipo</label>
+              <select id="edit-p-tipo-${realIndex}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+                <option value="pedido" ${p.tipo !== "gratidao" && !p.agradecimento ? "selected" : ""}>Pedido de Oração</option>
+                <option value="gratidao" ${p.tipo === "gratidao" || p.agradecimento ? "selected" : ""}>Agradecimento / Gratidão</option>
+              </select>
+            </div>
+            <div><label class="block text-xs font-semibold mb-1">Pedido Resumido</label><input type="text" id="edit-p-pedido-${realIndex}" value="${escapeHtml(p.pedido || "")}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"></div>
+            <div><label class="block text-xs font-semibold mb-1">Descrição</label><textarea id="edit-p-descricao-${realIndex}" rows="2" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">${escapeHtml(p.descricao || "")}</textarea></div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Grupo</label>
+              <select id="edit-p-grupo-${realIndex}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+                <option value="Geral" ${(p.grupo || "Geral") === "Geral" ? "selected" : ""}>Geral</option>
+                ${(appData.grupos || []).map((g) => `<option value="${escapeHtml(g.nome)}" ${p.grupo === g.nome ? "selected" : ""}>${escapeHtml(g.nome)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-bold">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="edit-p-gratidao-${realIndex}" ${p.tipo === "gratidao" || p.agradecimento ? "checked" : ""} onchange="document.getElementById('edit-p-tipo-${realIndex}').value = this.checked ? 'gratidao' : 'pedido'"> <span class="text-emerald-600 dark:text-emerald-400">Gratidão</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="edit-p-urgente-${realIndex}" ${p.urgente ? "checked" : ""}> <span class="text-rose-500">Urgente</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="edit-p-milagre-${realIndex}" ${p.milagre ? "checked" : ""}> <span class="text-amber-500">Milagre</span></label>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Imagem</label>
+              <div id="edit-p-img-preview-wrapper-${realIndex}" class="${p.imagem ? "" : "hidden"} relative mb-2">
+                <img id="edit-p-img-preview-${realIndex}" src="${escapeHtml(p.imagem || "")}" class="w-full max-h-40 object-cover rounded-xl border border-slate-200 dark:border-slate-700" />
+                <button type="button" onclick="limparImagemEdicao(${realIndex})" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-md hover:bg-rose-600">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <label class="cursor-pointer flex items-center gap-2 px-3 py-2 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 text-xs font-semibold text-slate-500 transition-all">
+                <i data-lucide="image-plus" class="w-4 h-4 text-brand-400"></i>
+                <span>Alterar imagem</span>
+                <input type="file" id="edit-p-imagem-${realIndex}" accept="image/*" class="hidden" onchange="previewEdicaoImage(this, ${realIndex})" />
+              </label>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button onclick="salvarEditPedido(${realIndex})" class="px-4 py-2 bg-brand-500 text-white font-bold text-xs rounded-xl hover:bg-brand-600">Salvar</button>
+              <button onclick="toggleCardEdit('pedido-${realIndex}')" class="px-4 py-2 bg-slate-200 dark:bg-slate-800 text-xs font-semibold rounded-xl">Cancelar</button>
+            </div>
+          </div>`;
+      }
+
       function renderPedidos() {
         const grid = document.getElementById("pedidos-grid");
         if (!grid) return;
@@ -1826,9 +2480,14 @@
         const search = (
           document.getElementById("search-pedidos")?.value || ""
         ).toLowerCase();
-        let lista = (appData.pedidos || []).filter(
+
+        // Todos os pedidos válidos (excluindo reavivamento)
+        const todos = (appData.pedidos || []).filter(
           (p) => p && p.tipo !== "reavivamento",
         );
+
+        // Lista de pedidos raiz (sem pai), na ordem original
+        let lista = todos.filter((p) => !p.pedidoPaiId);
 
         if (activeFilter !== "todos") {
           if (activeFilter === "urgente")
@@ -1846,7 +2505,7 @@
           );
 
         let pedidoCount = 0;
-        lista.forEach((p, idx) => {
+        lista.forEach((p) => {
           // Inserir card de reavivamento a cada 10 pedidos
           if (pedidoCount > 0 && pedidoCount % 10 === 0) {
             grid.appendChild(buildReavivamentoCard());
@@ -1855,7 +2514,10 @@
 
           // Índice real no array original
           const realIndex = appData.pedidos.indexOf(p);
-          const isGratidao = p.tipo === "gratidao" || p.agradecimento;
+
+          // Filhos deste pedido pai (na ordem em que estão no array)
+          const filhos = todos.filter((f) => p.id && f.pedidoPaiId === p.id);
+
           const card = document.createElement("div");
           card.draggable = !!currentUser;
           card.ondragstart = (e) => handleDragStart(e, "pedido", realIndex);
@@ -1865,100 +2527,18 @@
           card.ondragend = (e) => handleDragEnd(e);
           card.className = `glass-card rounded-3xl p-6 sm:p-8 border ${p.urgente ? "border-rose-500/40 dark:border-rose-500/30" : "border-slate-200/80 dark:border-slate-800"} shadow-md flex flex-col justify-between relative group`;
 
-          card.innerHTML = `
-          <div id="pedido-${realIndex}-view" class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex flex-wrap gap-1.5">
-                ${p.urgente ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">URGENTE</span>' : ""}
-                ${p.milagre ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">MILAGRE</span>' : ""}
-                ${
-                  isGratidao
-                    ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">GRATIDÃO</span>'
-                    : '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-brand-500/10 text-brand-600 dark:text-brand-300 border border-brand-500/20">PEDIDO</span>'
-                }
-              </div>
-              <div class="flex items-center gap-1">
-                <button onclick="toggleCardEdit('pedido-${realIndex}')" class="admin-only hidden p-1.5 text-slate-400 hover:text-brand-500 transition rounded-xl bg-slate-100 dark:bg-slate-800"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
-                <span class="admin-only hidden cursor-grab text-slate-400 hover:text-slate-600 p-1.5"><i data-lucide="grip-vertical" class="w-4 h-4"></i></span>
-                <button onclick="moverParaLixeiraPedido(${realIndex})" class="admin-only hidden p-1.5 text-slate-400 hover:text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-              </div>
-            </div>
-            <div>
-              <h4 class="font-rounded font-bold text-xl text-slate-900 dark:text-white">${escapeHtml(p.nome || "Anônimo")}</h4>
-              ${p.de ? `<p class="text-xs text-slate-400 font-medium">Pedido por: <strong>${escapeHtml(p.de)}</strong>${p.detalhe ? ` (${escapeHtml(p.detalhe)})` : ""}</p>` : ""}
-            </div>
-            <div class="space-y-2">
-              <p class="text-base font-semibold text-brand-600 dark:text-brand-300">${escapeHtml(p.pedido || "")}</p>
-              ${p.descricao ? `<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(p.descricao)}</p>` : ""}
-            </div>
-            ${
-              p.imagem
-                ? `
-            <div class="mt-2 flex justify-center items-center h-48 max-w-xs mx-auto bg-slate-100 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden cursor-pointer hover:opacity-90 transition-opacity" onclick="openLightbox('${escapeHtml(p.imagem)}')" title="Ver imagem completa">
-              <img
-                src="${escapeHtml(p.imagem)}"
-                alt="Imagem do pedido"
-                class="h-full w-full object-contain"
-              />
-            </div>`
-                : ""
-            }
-            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
-              <span class="text-slate-400 font-medium">${escapeHtml(p.grupo || "Geral")}</span>
-              <button onclick="alternarOracaoPedido(${realIndex})" class="flex items-center gap-2 px-4 py-2 rounded-xl ${p.userPrayed ? "bg-emerald-600 text-white font-bold" : "bg-brand-500/10 hover:bg-brand-500/20 text-brand-600 dark:text-brand-300 font-bold border border-brand-500/20"} transition-all active:scale-95">
-                <span class="text-base">🙏</span><span>${p.userPrayed ? "Orando" : "Estou orando"} (${p.oracoes || 0})</span>
-              </button>
-            </div>
-          </div>
+          // Seção do pedido pai
+          let html = buildPedidoSection(p, realIndex);
 
-          <div id="pedido-${realIndex}-edit" class="hidden space-y-4">
-            <h4 class="font-bold text-lg text-brand-600 dark:text-brand-300 flex items-center gap-2"><i data-lucide="edit" class="w-4 h-4"></i> Editar Pedido</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div><label class="block text-xs font-semibold mb-1">Nome</label><input type="text" id="edit-p-nome-${realIndex}" value="${escapeHtml(p.nome || "")}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"></div>
-              <div><label class="block text-xs font-semibold mb-1">Solicitante</label><input type="text" id="edit-p-de-${realIndex}" value="${escapeHtml(p.de || "")}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"></div>
-            </div>
-            <div><label class="block text-xs font-semibold mb-1">Pedido Resumido</label><input type="text" id="edit-p-pedido-${realIndex}" value="${escapeHtml(p.pedido || "")}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"></div>
-            <div><label class="block text-xs font-semibold mb-1">Descrição</label><textarea id="edit-p-descricao-${realIndex}" rows="2" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">${escapeHtml(p.descricao || "")}</textarea></div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Grupo</label>
-              <select id="edit-p-grupo-${realIndex}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
-                <option value="Geral" ${(p.grupo || "Geral") === "Geral" ? "selected" : ""}>Geral</option>
-                ${(appData.grupos || []).map((g) => `<option value="${escapeHtml(g.nome)}" ${p.grupo === g.nome ? "selected" : ""}>${escapeHtml(g.nome)}</option>`).join("")}
-              </select>
-            </div>
-            <div class="flex items-center gap-4 text-xs font-bold">
-              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="edit-p-urgente-${realIndex}" ${p.urgente ? "checked" : ""}> Urgente</label>
-              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="edit-p-milagre-${realIndex}" ${p.milagre ? "checked" : ""}> Milagre</label>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Imagem</label>
-              ${
-                p.imagem
-                  ? `<div class="relative mb-2" id="edit-p-img-preview-wrapper-${realIndex}">
-                <img src="${escapeHtml(p.imagem)}" class="w-full max-h-40 object-cover rounded-xl border border-slate-200 dark:border-slate-700" />
-                <button type="button" onclick="limparImagemEdicao(${realIndex})" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-md hover:bg-rose-600">
-                  <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-              </div>`
-                  : `<div id="edit-p-img-preview-wrapper-${realIndex}" class="hidden relative mb-2">
-                <img id="edit-p-img-preview-${realIndex}" src="" class="w-full max-h-40 object-cover rounded-xl border border-slate-200 dark:border-slate-700" />
-                <button type="button" onclick="limparImagemEdicao(${realIndex})" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-md hover:bg-rose-600">
-                  <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-              </div>`
-              }
-              <label class="cursor-pointer flex items-center gap-2 px-3 py-2 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 text-xs font-semibold text-slate-500 transition-all">
-                <i data-lucide="image-plus" class="w-4 h-4 text-brand-400"></i>
-                <span>Alterar imagem</span>
-                <input type="file" id="edit-p-imagem-${realIndex}" accept="image/*" class="hidden" onchange="previewEdicaoImage(this, ${realIndex})" />
-              </label>
-            </div>
-            <div class="flex gap-2 pt-2">
-              <button onclick="salvarEditPedido(${realIndex})" class="px-4 py-2 bg-brand-500 text-white font-bold text-xs rounded-xl hover:bg-brand-600">Salvar</button>
-              <button onclick="toggleCardEdit('pedido-${realIndex}')" class="px-4 py-2 bg-slate-200 dark:bg-slate-800 text-xs font-semibold rounded-xl">Cancelar</button>
-            </div>
-          </div>
-        `;
+          // Seções dos filhos, cada uma precedida por uma divisória
+          filhos.forEach((filho) => {
+            const filhoIndex = appData.pedidos.indexOf(filho);
+            html += `
+              <hr class="border-slate-200 dark:border-slate-700 my-5" />
+              ${buildPedidoSection(filho, filhoIndex, true)}`;
+          });
+
+          card.innerHTML = html;
           grid.appendChild(card);
         });
 
@@ -1967,10 +2547,8 @@
       }
 
       function populateGrupoSelect() {
-        const sel = document.getElementById("form-grupo");
-        if (!sel) return;
         const grupos = appData.grupos || [];
-        sel.innerHTML =
+        const options =
           '<option value="Geral">Geral</option>' +
           grupos
             .map(
@@ -1978,6 +2556,10 @@
                 `<option value="${escapeHtml(g.nome)}">${escapeHtml(g.nome)}</option>`,
             )
             .join("");
+        const sel = document.getElementById("form-grupo");
+        if (sel) sel.innerHTML = options;
+        const selGrat = document.getElementById("grat-grupo");
+        if (selGrat) selGrat.innerHTML = options;
       }
 
       // ─── IMAGEM NO PEDIDO ────────────────────────────────────────────────────
@@ -2015,6 +2597,40 @@
         if (dropzone) dropzone.classList.remove("hidden");
       }
 
+      function previewGratImage(input) {
+        const file = input.files[0];
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) {
+          showToast("Imagem muito grande. Máximo: 2 MB.");
+          input.value = "";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const preview = document.getElementById("grat-image-preview");
+          const img = document.getElementById("grat-image-preview-img");
+          if (preview && img) {
+            img.src = ev.target.result;
+            preview.classList.remove("hidden");
+            document
+              .getElementById("grat-image-dropzone")
+              ?.classList.add("hidden");
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function limparImagemGrat() {
+        const input = document.getElementById("grat-imagem");
+        const preview = document.getElementById("grat-image-preview");
+        const img = document.getElementById("grat-image-preview-img");
+        const dropzone = document.getElementById("grat-image-dropzone");
+        if (input) input.value = "";
+        if (img) img.src = "";
+        if (preview) preview.classList.add("hidden");
+        if (dropzone) dropzone.classList.remove("hidden");
+      }
+
       function openLightbox(src) {
         const modal = document.getElementById("modal-lightbox");
         const img = document.getElementById("lightbox-img");
@@ -2036,6 +2652,8 @@
           imgEl && imgEl.src && imgEl.src.startsWith("data:") ? imgEl.src : "";
 
         const novo = {
+          id: gerarId(),
+          _criadoEm: Date.now(),
           de: document.getElementById("form-de")?.value || "",
           nome: document.getElementById("form-nome")?.value || "",
           tipo: document.getElementById("form-tipo")?.value || "pedido",
@@ -2067,22 +2685,44 @@
           document.getElementById(`edit-p-descricao-${index}`)?.value || "";
         p.grupo =
           document.getElementById(`edit-p-grupo-${index}`)?.value || "Geral";
-        p.urgente =
-          document.getElementById(`edit-p-urgente-${index}`)?.checked || false;
-        p.milagre =
-          document.getElementById(`edit-p-milagre-${index}`)?.checked || false;
-        // Verifica se há nova imagem selecionada
+
+        // Lê o tipo do select (sincronizado com o checkbox de Gratidão)
+        const tipoSel =
+          document.getElementById(`edit-p-tipo-${index}`)?.value || "pedido";
+        if (tipoSel === "gratidao") {
+          p.tipo = "gratidao";
+          p.agradecimento = true;
+          p.urgente = false;
+          p.milagre = false;
+        } else {
+          p.tipo = "pedido";
+          p.agradecimento = false;
+          p.urgente =
+            document.getElementById(`edit-p-urgente-${index}`)?.checked ||
+            false;
+          p.milagre =
+            document.getElementById(`edit-p-milagre-${index}`)?.checked ||
+            false;
+        }
+
+        // Verifica a imagem: o wrapper agora sempre existe com id padronizado
+        const wrapper = document.getElementById(
+          `edit-p-img-preview-wrapper-${index}`,
+        );
         const newImgEl = document.getElementById(`edit-p-img-preview-${index}`);
-        if (newImgEl && newImgEl.src && newImgEl.src.startsWith("data:")) {
-          p.imagem = newImgEl.src;
-        } else if (
-          document
-            .getElementById(`edit-p-img-preview-wrapper-${index}`)
-            ?.classList.contains("hidden")
-        ) {
+        if (wrapper && wrapper.classList.contains("hidden")) {
           // imagem foi removida pelo botão X
           p.imagem = "";
+        } else if (
+          newImgEl &&
+          newImgEl.src &&
+          newImgEl.src.startsWith("data:")
+        ) {
+          // nova imagem selecionada
+          p.imagem = newImgEl.src;
         }
+        // se wrapper visível e src não é data: significa que ainda é a imagem original — não altera p.imagem
+
         salvarNoBanco(`pedidos/${index}`, p);
         renderPedidos();
         showToast("Pedido atualizado!");
@@ -2102,15 +2742,8 @@
             `edit-p-img-preview-wrapper-${index}`,
           );
           const img = document.getElementById(`edit-p-img-preview-${index}`);
-          if (wrapper && img) {
-            img.src = ev.target.result;
-            wrapper.classList.remove("hidden");
-          } else if (wrapper) {
-            // quando o wrapper já tinha uma imagem antiga (via innerHTML fixo), atualiza a img interna
-            const existingImg = wrapper.querySelector("img");
-            if (existingImg) existingImg.src = ev.target.result;
-            wrapper.classList.remove("hidden");
-          }
+          if (img) img.src = ev.target.result;
+          if (wrapper) wrapper.classList.remove("hidden");
         };
         reader.readAsDataURL(file);
       }
@@ -2148,6 +2781,226 @@
         renderPedidos();
       }
 
+      // ─── COMENTÁRIOS E PEDIDOS RELACIONADOS ──────────────────────────────────
+      let comentarioPedidoIndex = null;
+
+      function abrirComentarios(index) {
+        comentarioPedidoIndex = index;
+        const p = appData.pedidos[index];
+        if (!p) return;
+        const info = document.getElementById("modal-coment-pedido-info");
+        if (info)
+          info.textContent = `${p.nome || "Anônimo"} — ${p.pedido || ""}`;
+        // fecha form de gratidão se estava aberto
+        document
+          .getElementById("form-gratidao-vinculado")
+          ?.classList.add("hidden");
+        document.getElementById("comentario-novo-texto").value = "";
+        // pré-preenche campos marcados com * no form relacionado
+        document.getElementById("grat-de").value = "";
+        document.getElementById("grat-nome").value = p.nome || "";
+        document.getElementById("grat-tipo").value = "gratidao";
+        document.getElementById("grat-detalhe").value = p.detalhe || "";
+        // sincroniza grupo
+        const gratGrupo = document.getElementById("grat-grupo");
+        if (gratGrupo) gratGrupo.value = p.grupo || "Geral";
+        document.getElementById("grat-texto").value = "";
+        document.getElementById("grat-urgente").checked = false;
+        document.getElementById("grat-milagre").checked = false;
+        document.getElementById("grat-gratidao-check").checked = true;
+        // limpa imagem
+        limparImagemGrat();
+        renderComentarios(index);
+        document
+          .getElementById("modal-comentarios")
+          ?.classList.remove("hidden");
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function fecharComentarios(e) {
+        if (e && e.type === "click" && e.target !== e.currentTarget) return;
+        document.getElementById("modal-comentarios")?.classList.add("hidden");
+        comentarioPedidoIndex = null;
+      }
+
+      function renderComentarios(index) {
+        const container = document.getElementById("comentarios-lista");
+        if (!container) return;
+        const p = appData.pedidos[index];
+        const comentarios = p?.comentarios || [];
+        const relacionados = (appData.pedidos || []).filter(
+          (rp) => p?.id && rp.pedidoPaiId === p.id,
+        );
+
+        if (!comentarios.length && !relacionados.length) {
+          container.innerHTML = `
+            <div class="text-center py-8 text-slate-400 text-xs space-y-2">
+              <i data-lucide="message-circle" class="w-8 h-8 mx-auto opacity-30"></i>
+              <p>Nenhum comentário ainda.<br>Seja o primeiro a encorajar! 🙏</p>
+            </div>`;
+          if (window.lucide) lucide.createIcons();
+          return;
+        }
+
+        container.innerHTML = "";
+
+        // Pedidos de gratidão vinculados aparecem primeiro
+        relacionados.forEach((rp) => {
+          const el = document.createElement("div");
+          el.className =
+            "flex gap-3 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20";
+          el.innerHTML = `
+            <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0 text-base">🙏</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">${escapeHtml(rp.de || "Anônimo")}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold">GRATIDÃO</span>
+              </div>
+              <p class="text-xs text-slate-700 dark:text-slate-300 mt-0.5 leading-relaxed">${escapeHtml(rp.pedido || "")}</p>
+              ${rp.descricao ? `<p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(rp.descricao)}</p>` : ""}
+            </div>`;
+          container.appendChild(el);
+        });
+
+        // Comentários simples
+        comentarios.forEach((c, ci) => {
+          const el = document.createElement("div");
+          el.className =
+            "flex gap-3 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800";
+          el.innerHTML = `
+            <div class="w-7 h-7 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center shrink-0 font-bold text-xs">${escapeHtml((c.autor || "?").charAt(0).toUpperCase())}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">${escapeHtml(c.autor || "Anônimo")}</span>
+                <span class="text-[10px] text-slate-400">${c.data || ""}</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">${escapeHtml(c.texto || "")}</p>
+            </div>
+            ${currentUser ? `<button onclick="excluirComentario(${index}, ${ci})" class="shrink-0 p-1 text-slate-300 hover:text-rose-500 rounded-lg transition-all" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ""}`;
+          container.appendChild(el);
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function enviarComentario() {
+        const idx = comentarioPedidoIndex;
+        if (idx === null || idx === undefined) return;
+        const texto = document
+          .getElementById("comentario-novo-texto")
+          ?.value?.trim();
+        if (!texto) {
+          showToast("Escreva um comentário antes de enviar.");
+          return;
+        }
+        const p = appData.pedidos[idx];
+        if (!p) return;
+        if (!p.comentarios) p.comentarios = [];
+        p.comentarios.push({
+          autor: "Amigo em Oração",
+          texto,
+          data: new Date().toLocaleDateString("pt-BR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+          }),
+        });
+        salvarNoBanco(`pedidos/${idx}`, p);
+        document.getElementById("comentario-novo-texto").value = "";
+        renderComentarios(idx);
+        renderPedidos();
+        showToast("Comentário enviado! 🙏");
+      }
+
+      function excluirComentario(pedidoIdx, comentIdx) {
+        if (!currentUser) return;
+        const p = appData.pedidos[pedidoIdx];
+        if (!p?.comentarios) return;
+        p.comentarios.splice(comentIdx, 1);
+        salvarNoBanco(`pedidos/${pedidoIdx}`, p);
+        renderComentarios(pedidoIdx);
+        renderPedidos();
+        showToast("Comentário removido.");
+      }
+
+      function toggleFormGratidaoVinculado() {
+        const form = document.getElementById("form-gratidao-vinculado");
+        form?.classList.toggle("hidden");
+        if (!form?.classList.contains("hidden")) {
+          document.getElementById("grat-de")?.focus();
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+
+      function salvarGratidaoVinculada() {
+        const idx = comentarioPedidoIndex;
+        if (idx === null || idx === undefined) return;
+        const de = document.getElementById("grat-de")?.value?.trim();
+        const nome = document.getElementById("grat-nome")?.value?.trim();
+        const tipo = document.getElementById("grat-tipo")?.value || "gratidao";
+        const detalhe =
+          document.getElementById("grat-detalhe")?.value?.trim() || "";
+        const grupo = document.getElementById("grat-grupo")?.value || "Geral";
+        const texto = document.getElementById("grat-texto")?.value?.trim();
+        const urgente =
+          document.getElementById("grat-urgente")?.checked || false;
+        const milagre =
+          document.getElementById("grat-milagre")?.checked || false;
+        const gratImgEl = document.getElementById("grat-image-preview-img");
+        const imagem = gratImgEl?.src?.startsWith("data:") ? gratImgEl.src : "";
+        if (!texto) {
+          showToast("Descreva o motivo de gratidão.");
+          return;
+        }
+        const pedidoOrigem = appData.pedidos[idx];
+        const isGratidao = tipo === "gratidao";
+        // Garante que o pai tem um id estável
+        if (!pedidoOrigem.id) {
+          pedidoOrigem.id = gerarId();
+          salvarNoBanco(`pedidos/${idx}`, pedidoOrigem);
+        }
+        const novoGratidao = {
+          id: gerarId(),
+          _criadoEm: Date.now(),
+          de: de || "Anônimo",
+          nome: nome || pedidoOrigem?.nome || "Anônimo",
+          tipo,
+          agradecimento: isGratidao,
+          detalhe,
+          grupo,
+          pedido: texto,
+          descricao: isGratidao
+            ? `✨ Em resposta ao pedido de oração de ${pedidoOrigem?.nome || ""}`
+            : "",
+          urgente: isGratidao ? false : urgente,
+          milagre: isGratidao ? false : milagre,
+          oracoes: 0,
+          imagem,
+          pedidoPaiId: pedidoOrigem.id,
+        };
+        if (!appData.pedidos) appData.pedidos = [];
+        // insere logo após o pedido original
+        appData.pedidos.splice(idx + 1, 0, novoGratidao);
+        salvarNoBanco("pedidos", appData.pedidos);
+        // fechar form e limpar campos
+        document
+          .getElementById("form-gratidao-vinculado")
+          ?.classList.add("hidden");
+        document.getElementById("grat-de").value = "";
+        document.getElementById("grat-nome").value = "";
+        document.getElementById("grat-texto").value = "";
+        document.getElementById("grat-detalhe").value = "";
+        document.getElementById("grat-urgente").checked = false;
+        document.getElementById("grat-milagre").checked = false;
+        document.getElementById("grat-gratidao-check").checked = true;
+        limparImagemGrat();
+        fecharComentarios();
+        renderPedidos();
+        showToast(
+          isGratidao ? "Gratidão registrada! 🙏✨" : "Pedido registrado! 🙏",
+        );
+      }
+
       function setFilter(filter) {
         activeFilter = filter;
         ["todos", "urgente", "pedido", "gratidao", "milagre"].forEach((f) => {
@@ -2163,35 +3016,75 @@
 
       function rodarListaPedidos() {
         if (!appData.pedidos?.length) return;
-        const last = appData.pedidos.pop();
-        appData.pedidos.unshift(last);
+        // Agrupa pedidos em blocos (pai + filhos), rotaciona os blocos
+        const blocos = agruparPedidosEmBlocos(appData.pedidos);
+        if (blocos.length < 2) return;
+        const ultimo = blocos.pop();
+        blocos.unshift(ultimo);
+        appData.pedidos = blocos.flat();
         salvarNoBanco("pedidos", appData.pedidos);
         renderPedidos();
         showToast("Lista de pedidos rotacionada!");
       }
 
       function ordenarPedidosAlfa() {
-        appData.pedidos?.sort((a, b) =>
-          (a.nome || "").localeCompare(b.nome || ""),
+        // Ordena os blocos (pai + filhos) alfabeticamente pelo nome do pai
+        const blocos = agruparPedidosEmBlocos(appData.pedidos);
+        blocos.sort((a, b) =>
+          (a[0]?.nome || "").localeCompare(b[0]?.nome || "", "pt-BR"),
         );
+        appData.pedidos = blocos.flat();
         salvarNoBanco("pedidos", appData.pedidos);
         renderPedidos();
         showToast("Pedidos ordenados alfabeticamente!");
       }
 
+      // Agrupa o array de pedidos em blocos: [pai, filho1, filho2, ...]
+      // Filhos sem pai válido ficam em blocos individuais no final.
+      function agruparPedidosEmBlocos(pedidos) {
+        if (!pedidos?.length) return [];
+        const pais = pedidos.filter((p) => !p.pedidoPaiId);
+        const filhos = pedidos.filter((p) => !!p.pedidoPaiId);
+        const blocos = pais.map((pai) => {
+          const filhosDoPai = filhos.filter((f) => f.pedidoPaiId === pai.id);
+          return [pai, ...filhosDoPai];
+        });
+        // Filhos órfãos (pai não encontrado) vão para o final como itens solo
+        const paiIds = new Set(pais.map((p) => p.id).filter(Boolean));
+        filhos
+          .filter((f) => !paiIds.has(f.pedidoPaiId))
+          .forEach((f) => blocos.push([f]));
+        return blocos;
+      }
+
+      // Ordena a lista mantendo o primeiro item fixo e ordenando o restante
+      // em ordem alfabética decrescente "ancorada" no primeiro item: nomes que
+      // vêm alfabeticamente antes do primeiro aparecem primeiro (em ordem
+      // decrescente) e os que vêm depois (>=) do primeiro vão para o final.
+      // Ex.: Renato, Nelson, Cardoso, Roberto, Afonso, Esdras, Maria
+      //      -> Renato (fixo), Nelson, Maria, Esdras, Cardoso, Afonso, Roberto
       function ordenarListaIntercedidosAlfa() {
         if (!appData.lista?.length) return;
-        appData.lista.sort((a, b) => {
-          const nomeA = (
-            typeof a === "string" ? a : a.nome || ""
-          ).toLowerCase();
-          const nomeB = (
-            typeof b === "string" ? b : b.nome || ""
-          ).toLowerCase();
-          return nomeA.localeCompare(nomeB, "pt-BR");
+        const getNome = (item) =>
+          (typeof item === "string" ? item : item.nome || "").toLowerCase();
+        const [primeiro, ...resto] = appData.lista;
+        const nomePrimeiro = getNome(primeiro);
+        resto.sort((a, b) => {
+          const nomeA = getNome(a);
+          const nomeB = getNome(b);
+          const aAcima = nomeA.localeCompare(nomePrimeiro, "pt-BR") >= 0;
+          const bAcima = nomeB.localeCompare(nomePrimeiro, "pt-BR") >= 0;
+          // Nomes antes do primeiro item (abaixo) vêm primeiro; os
+          // que são iguais ou posteriores (>=) ao primeiro vão para o fim.
+          if (aAcima !== bAcima) return aAcima ? 1 : -1;
+          // Mesmo grupo: ordem decrescente (Z -> A)
+          return nomeB.localeCompare(nomeA, "pt-BR");
         });
+        appData.lista = [primeiro, ...resto];
         salvarNoBanco("lista", appData.lista);
         renderListaNomes();
+        // mantém o intercedido do dia sincronizado com o 1º da lista
+        sincronizarIntercedidoDia();
         showToast("Lista de intercedidos ordenada alfabeticamente!");
       }
 
@@ -2421,6 +3314,8 @@
         if (!appData.lista) appData.lista = [];
         appData.lista.unshift("Novo Nome Intercedido");
         renderListaNomes();
+        // o 1º da lista mudou — atualiza o card de intercedido
+        renderTodosOracao();
         toggleCardEdit("intercedido-0");
         showToast("Novo intercedido adicionado!");
       }
@@ -2432,6 +3327,8 @@
           salvarNoBanco("lista", appData.lista);
           toggleCardEdit(`intercedido-${index}`);
           renderListaNomes();
+          // se o editado era o 1º, sincroniza o intercedido do dia
+          sincronizarIntercedidoDia();
           showToast("Nome atualizado!");
         }
       }
@@ -2443,6 +3340,8 @@
         salvarNoBanco("lista", appData.lista);
         updateAuthUI();
         renderListaNomes();
+        // o 1º da lista pode ter mudado — sincroniza
+        sincronizarIntercedidoDia();
         showToast("Nome removido!");
       }
 
@@ -2450,11 +3349,10 @@
         if (!appData.lista?.length) return;
         const last = appData.lista.pop();
         appData.lista.unshift(last);
-        appData.intercedidoDia = last;
         salvarNoBanco("lista", appData.lista);
-        salvarNoBanco("intercedidoDia", appData.intercedidoDia);
         renderListaNomes();
-        renderTodosOracao();
+        // intercedido do dia passa a ser o novo 1º da lista
+        sincronizarIntercedidoDia();
         showToast("Lista rodada! Novo intercedido do dia.");
       }
 
@@ -2609,11 +3507,18 @@
         ]
           .filter(Boolean)
           .join(" - ");
-
+        const dataHoje = new Date().toLocaleDateString("pt-BR", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        });
         msg = msg
-          .replace("{DATA}", appData.data || "")
+          .replace("{DATA}", dataHoje || "")
           .replace("{ORACAO}", oracao || "")
-          .replace("{ORADOR}", appData.intercedidoDia || "")
+          .replace(
+            "{ORADOR}",
+            appData.lista?.[0] || appData.intercedidoDia || "",
+          )
           .replace("{REPRESENTACAO}", appData.representacao || "")
           .replace(
             "{LINK_YOUTUBE}",
@@ -2675,11 +3580,32 @@
             salvarNoBanco("grupos", list);
             renderGrupos();
           } else if (type === "pedido") {
+            // Ao mover um pedido pai, arrastar os filhos junto com ele.
+            // Primeiro remove todos os filhos do pai movido da lista,
+            // depois reinsere o bloco (pai + filhos) na posição de destino.
+            const movedId = moved.id;
+            const filhosMoved = movedId
+              ? list.filter((p) => p.pedidoPaiId === movedId)
+              : [];
+            // Remove filhos do array (de trás para frente para não afetar índices)
+            filhosMoved
+              .slice()
+              .reverse()
+              .forEach((f) => {
+                const fi = list.indexOf(f);
+                if (fi !== -1) list.splice(fi, 1);
+              });
+            // Calcula o índice de destino ajustado após remoção dos filhos
+            const destIdx = Math.min(targetIndex, list.length);
+            // Insere pai + filhos no destino
+            list.splice(destIdx, 0, moved, ...filhosMoved);
             salvarNoBanco("pedidos", list);
             renderPedidos();
           } else {
             salvarNoBanco("lista", list);
             renderListaNomes();
+            // ao arrastar, o 1º da lista pode ter mudado
+            sincronizarIntercedidoDia();
           }
           showToast("Item reposicionado!");
         }

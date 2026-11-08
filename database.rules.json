@@ -1,1 +1,16 @@
-{ "rules": { ".read": true, ".write": true } }
+{
+  "rules": {
+    "amigos": {
+      "data": {
+        ".read": true,
+        ".write": "auth != null && (auth.token.email === 'emersonr.monteiro@gmail.com' || auth.token.email === 'contato@galindoimoveis.com.br')",
+        "pedidos": { ".write": true, "$idx": { ".write": true } },
+        "reavivamentoOracoes": { ".write": true },
+        "reavivamentoPrayed": { ".write": true },
+        "intercedidoDia": { ".write": true },
+        "config": { "visualizacoes": { ".write": true } }
+      }
+    },
+    "reunidos": { ".read": true, ".write": true }
+  }
+}
