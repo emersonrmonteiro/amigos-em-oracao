@@ -758,6 +758,165 @@
           ></div>
         </div>
 
+        <!-- ═══════════════════════════════════════════════════════
+             BANNER: MODELO BÍBLICO DE ORAÇÃO 3×3
+             ═══════════════════════════════════════════════════════ -->
+        <div id="oracao-3x3-banner" class="space-y-5 pt-6">
+          <!-- PARTE 1 — CARD DINÂMICO DO HORÁRIO ATUAL -->
+          <div>
+            <div
+              id="oracao-banner-atual"
+              class="relative overflow-hidden rounded-3xl border border-amber-200/40 shadow-2xl transition-all duration-700"
+            >
+              <div
+                id="oracao-prep-alert"
+                class="hidden px-5 py-2.5 bg-amber-300 text-slate-900 font-semibold text-xs flex items-center justify-center gap-2 text-center"
+              >
+                <svg
+                  class="w-4 h-4 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span id="oracao-prep-text">Momento de preparação!</span>
+              </div>
+              <div class="relative p-5 sm:p-7">
+                <div
+                  class="flex flex-col sm:flex-row items-center sm:items-start gap-5"
+                >
+                  <div
+                    id="oracao-banner-icon"
+                    class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-black/30 border border-white/25 flex items-center justify-center shadow-inner"
+                  ></div>
+                  <div class="flex-1 text-center sm:text-left">
+                    <div
+                      class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2"
+                    >
+                      <span
+                        id="oracao-banner-time"
+                        class="px-3 py-1 rounded-full text-xs font-bold bg-black/40 border border-amber-200/40 text-amber-200"
+                      ></span>
+                      <span
+                        id="oracao-banner-status"
+                        class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/20"
+                        >Horário Atual</span
+                      >
+                    </div>
+                    <h3
+                      id="oracao-banner-title"
+                      class="font-extrabold text-2xl sm:text-3xl text-white drop-shadow-md tracking-wide"
+                    ></h3>
+                    <p
+                      id="oracao-banner-subtitle"
+                      class="mt-1 text-base text-white/90 font-medium"
+                    ></p>
+                    <div
+                      class="mt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-amber-100"
+                    >
+                      <svg
+                        class="w-4 h-4 text-amber-200 shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path
+                          d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+                        />
+                      </svg>
+                      <span
+                        id="oracao-banner-refs"
+                        class="font-semibold tracking-wide"
+                      ></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-6 pt-5 border-t border-white/20">
+                  <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                    <h4 class="text-xs uppercase tracking-widest text-amber-200/90 font-semibold">Palavra para este Momento</h4>
+                    <div id="oracao-countdown" class="text-xs text-white/70 bg-black/30 border border-white/15 px-3 py-1 rounded-full font-medium">
+                      Próximo às <strong class="text-amber-300">--:--</strong> — em <strong class="font-mono text-amber-200">--h --m --s</strong>
+                    </div>
+                  </div>
+                  <div id="oracao-banner-verses" class="grid grid-cols-1 gap-3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PARTE 2 — AGENDA COMPLETA -->
+          <div>
+            <div class="flex justify-end mb-3 px-1">
+              <button id="oracao-toggle-all" type="button" class="text-xs font-medium text-amber-600 dark:text-amber-300 hover:text-amber-500 underline underline-offset-4 transition">Expandir todos os versículos</button>
+            </div>
+            <div
+              class="relative overflow-hidden rounded-3xl mb-3 py-5 px-4 text-center shadow-xl"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  #07122b 0%,
+                  #0d1d42 50%,
+                  #1a237e 100%
+                );
+              "
+            >
+              <div
+                class="flex items-center justify-center gap-2 mb-2 text-amber-300"
+              >
+                <span
+                  class="h-px w-8 sm:w-14 bg-gradient-to-r from-transparent to-amber-300/80 inline-block"
+                ></span>
+                <span
+                  class="inline-block w-2 h-2 rotate-45 bg-amber-300 shadow-[0_0_8px_#fde047]"
+                ></span>
+                <span
+                  class="inline-block w-2.5 h-2.5 rotate-45 border border-amber-200 bg-amber-400/80"
+                ></span>
+                <span
+                  class="inline-block w-2 h-2 rotate-45 bg-amber-300 shadow-[0_0_8px_#fde047]"
+                ></span>
+                <span
+                  class="h-px w-8 sm:w-14 bg-gradient-to-l from-transparent to-amber-300/80 inline-block"
+                ></span>
+              </div>
+              <h3
+                class="font-extrabold uppercase tracking-wide leading-tight text-xl sm:text-2xl"
+                style="
+                  background: linear-gradient(
+                    180deg,
+                    #fff5c2 0%,
+                    #f5c542 52%,
+                    #d4941a 100%
+                  );
+                  -webkit-background-clip: text;
+                  -webkit-text-fill-color: transparent;
+                  background-clip: text;
+                "
+              >
+                MODELO BÍBLICO DE ORAÇÃO 3×3
+              </h3>
+              <p class="mt-1.5 text-sm italic text-slate-200/90 font-light">
+                "Sete vezes no dia, eu te louvo."
+                <span class="not-italic font-semibold text-amber-300"
+                  >— Salmos 119:164</span
+                >
+              </p>
+            </div>
+            <div id="oracao-schedule-list" class="space-y-3"></div>
+            <p
+          </div>
+        </div>
+        <!-- /oracao-3x3-banner -->
+
         <!-- Seção de Pedidos -->
         <div class="space-y-6 pt-6">
           <div
@@ -3841,6 +4000,449 @@
       }
 
       // ─── INICIALIZAÇÃO ────────────────────────────────────────────────────────
+      // ═══════════════════════════════════════════════════════════════════
+      // MODELO BÍBLICO DE ORAÇÃO 3×3 — banner dinâmico (horário ATUAL)
+      // ═══════════════════════════════════════════════════════════════════
+
+      (function () {
+        // ------------------------------------------------------------------
+        // 1. VERSÍCULOS
+        // ------------------------------------------------------------------
+        const VERSES_3X3 = {
+          "Sl 113:3":
+            "Desde o nascimento do sol até ao ocaso, louvado seja o nome do Senhor.",
+          "Lc 12:38":
+            "Quer ele venha na segunda vigília, quer na terceira, e os ache assim, bem-aventurados são aqueles servos.",
+          "Mc 15:25": "E era a hora terceira, e o crucificaram.",
+          "Sl 55:17":
+            "À tarde, e pela manhã, e ao meio-dia, orarei; e clamarei, e ele ouvirá a minha voz.",
+          "Dn 9:21":
+            "Estando eu, pois, ainda falando na oração, o homem Gabriel, que eu tinha visto na visão ao princípio, veio voando rapidamente, e tocou-me, cerca da hora do sacrifício da tarde.",
+          "At 3:1":
+            "E Pedro e João subiam juntos ao templo à hora da oração, a nona.",
+          "Ef 6:11":
+            "Revesti-vos de toda a armadura de Deus, para que possais estar firmes contra as astutas ciladas do diabo.",
+          "Sl 119:62":
+            "À meia-noite me levantarei para te louvar pelos teus justos juízos.",
+        };
+
+        // ------------------------------------------------------------------
+        // 2. ÍCONES SVG
+        // ------------------------------------------------------------------
+        const ICONS_3X3 = {
+          sunrise: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#fff3c4" stroke-width="3" stroke-linecap="round">
+              <line x1="32" y1="10" x2="32" y2="17"/><line x1="16" y1="17" x2="21" y2="22"/>
+              <line x1="48" y1="17" x2="43" y2="22"/><line x1="9" y1="33" x2="15" y2="33"/>
+              <line x1="49" y1="33" x2="55" y2="33"/>
+            </g>
+            <path d="M18 39a14 14 0 0 1 28 0H18Z" fill="#fde047" stroke="#fff7d6" stroke-width="2"/>
+            <path d="M6 42h52M12 49h40M20 56h24" stroke="#fff7d6" stroke-width="3" stroke-linecap="round"/>
+          </svg>`,
+          family: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="19" r="6" fill="#1e293b"/><path d="M10 43c0-7 4.5-12 10-12s10 5 10 12v4H10v-4Z" fill="#1e293b"/>
+            <circle cx="44" cy="19" r="6" fill="#1e293b"/><path d="M34 43c0-7 4.5-12 10-12s10 5 10 12v4H34v-4Z" fill="#1e293b"/>
+            <circle cx="32" cy="29" r="5" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>
+            <path d="M24 47c0-5 3.5-9 8-9s8 4 8 9v4H24v-4Z" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>
+          </svg>`,
+          flame: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M33 8c2 10-6 14-6 22 0 3 2 5 4 5 4 0 6-6 6-10 8 7 13 15 13 24a18 18 0 0 1-36 0c0-10 7-18 12-26 3-5 5-9 7-15Z" fill="#fef08a" stroke="#fff7ed" stroke-width="2"/>
+            <path d="M33 29c1 5-3 7-3 11 0 2 1 3 3 3 3 0 5-3 5-6 3 4 5 7 5 11a10 10 0 0 1-20 0c0-5 4-9 7-13 2-2 2-4 3-6Z" fill="#f97316"/>
+          </svg>`,
+          globe: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="22" fill="#0ea5e9" fill-opacity="0.35" stroke="#e0f2fe" stroke-width="2.5"/>
+            <path d="M22 18c4 2 7 6 5 11-2 4-6 5-5 10 1 4 6 6 8 10 2 2 1 5-1 5-9-2-16-10-16-20 0-7 3.5-13 9-16Z" fill="#fde68a" fill-opacity="0.9"/>
+            <path d="M41 19c4 3 7 8 7 14 0 3-1 6-2 8-3-1-5-4-8-5-4-1-6-4-5-8 1-4 4-6 8-9Z" fill="#a7f3d0" fill-opacity="0.9"/>
+            <ellipse cx="32" cy="32" rx="10" ry="22" stroke="#e0f2fe" stroke-opacity="0.45" stroke-width="1.5"/>
+            <line x1="10" y1="32" x2="54" y2="32" stroke="#e0f2fe" stroke-opacity="0.45" stroke-width="1.5"/>
+          </svg>`,
+          shield: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 14 44 42" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+            <path d="M14 22 22 14" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+            <path d="M35 13 51 19v13c0 11-7 19-16 23-9-4-16-12-16-23V19l16-6Z" fill="#1e293b" fill-opacity="0.85" stroke="#facc15" stroke-width="2.5"/>
+            <path d="M35 19v30c6-3 10-9 10-17V22l-10-3Z" fill="#facc15" fill-opacity="0.25"/>
+          </svg>`,
+          moon: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M37 12a20 20 0 1 0 15 32A16 16 0 0 1 37 12Z" fill="#fde047" stroke="#fef9c3" stroke-width="2"/>
+            <path d="M46 14l1.5 3.5L51 19l-3.5 1.5L46 24l-1.5-3.5L41 19l3.5-1.5L46 14Z" fill="#fffbeb"/>
+            <path d="M38 25l1 2.2 2.2 1-2.2 1L38 31.4l-1-2.2-2.2-1 2.2-1L38 25Z" fill="#fef08a"/>
+          </svg>`,
+          stars: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M26 14l3 9 9 3-9 3-3 9-3-9-9-3 9-3 3-9Z" fill="#fef08a"/>
+            <path d="M46 20l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2 2-5.5Z" fill="#fffbeb"/>
+            <path d="M38 40l1.8 4.5 4.5 1.8-4.5 1.8-1.8 4.5-1.8-4.5-4.5-1.8 4.5-1.8 1.8-4.5Z" fill="#fde047"/>
+            <circle cx="15" cy="46" r="2.2" fill="#fffbeb"/>
+          </svg>`,
+        };
+
+        // ------------------------------------------------------------------
+        // 3. AGENDA (cada slot: triggerMinutes = 10 min antes do horário)
+        // ------------------------------------------------------------------
+        const SCHEDULE_3X3 = [
+          {
+            id: "03h",
+            timeLabel: "03h – 06h",
+            mainTimeText: "03:00",
+            triggerMinutes: 2 * 60 + 50,
+            mainMinutes: 3 * 60,
+            title: "SALA DA COMUNHÃO",
+            subtitle: "Agenda de Oração e Intercessão",
+            refs: ["Sl 113:3", "Lc 12:38"],
+            icon: "sunrise",
+            gradient:
+              "linear-gradient(135deg, #c2410c 0%, #9a3412 38%, #1e40af 100%)",
+            borderColor: "rgba(253,224,71,0.45)",
+          },
+          {
+            id: "09h",
+            timeLabel: "09h",
+            mainTimeText: "09:00",
+            triggerMinutes: 8 * 60 + 50,
+            mainMinutes: 9 * 60,
+            title: "FAMÍLIA",
+            subtitle: "Consagração do lar",
+            refs: ["Mc 15:25", "Sl 55:17"],
+            icon: "family",
+            gradient:
+              "linear-gradient(135deg, #1d4ed8 0%, #0284c7 48%, #f59e0b 100%)",
+            borderColor: "rgba(186,230,253,0.5)",
+          },
+          {
+            id: "12h",
+            timeLabel: "12h",
+            mainTimeText: "12:00",
+            triggerMinutes: 11 * 60 + 50,
+            mainMinutes: 12 * 60,
+            title: "REAVIVAMENTO",
+            subtitle: "Renovação Espiritual — Plenitude do Espírito Santo",
+            refs: ["Sl 55:17"],
+            icon: "flame",
+            gradient:
+              "linear-gradient(135deg, #f97316 0%, #ea580c 45%, #b91c1c 100%)",
+            borderColor: "rgba(254,202,202,0.45)",
+          },
+          {
+            id: "15h",
+            timeLabel: "15h",
+            mainTimeText: "15:00",
+            triggerMinutes: 14 * 60 + 50,
+            mainMinutes: 15 * 60,
+            title: "AUTORIDADES E LIDERANÇA",
+            subtitle: "Líderes políticos e religiósos, local e mundial",
+            refs: ["Sl 55:17", "Dn 9:21", "At 3:1"],
+            icon: "globe",
+            gradient:
+              "linear-gradient(110deg, #065f46 0%, #0f766e 48%, #1e6b6b 100%)",
+            borderColor: "rgba(110,231,183,0.45)",
+          },
+          {
+            id: "18h",
+            timeLabel: "18h",
+            mainTimeText: "18:00",
+            triggerMinutes: 17 * 60 + 50,
+            mainMinutes: 18 * 60,
+            title: "BATALHAS ESPIRITUAIS",
+            subtitle: "Lutas Espirituais e Pessoais",
+            refs: ["Ef 6:11", "Sl 113:3"],
+            icon: "shield",
+            gradient:
+              "linear-gradient(110deg, #172554 0%, #1e3a8a 52%, #1d4ed8 100%)",
+            borderColor: "rgba(147,197,253,0.45)",
+          },
+          {
+            id: "21h",
+            timeLabel: "21h",
+            mainTimeText: "21:00",
+            triggerMinutes: 20 * 60 + 50,
+            mainMinutes: 21 * 60,
+            title: "1ª VIGÍLIA",
+            subtitle: "Gratidão pelas Bênçãos do Dia",
+            refs: ["Lc 12:38"],
+            icon: "moon",
+            gradient:
+              "linear-gradient(110deg, #3b0764 0%, #581c87 48%, #9d174d 100%)",
+            borderColor: "rgba(249,168,212,0.45)",
+          },
+          {
+            id: "24h",
+            timeLabel: "24h",
+            mainTimeText: "00:00",
+            triggerMinutes: 23 * 60 + 50,
+            mainMinutes: 24 * 60,
+            title: "2ª VIGÍLIA (Livre)",
+            subtitle: "Louvor, Clamor e Meditação",
+            refs: ["Sl 119:62"],
+            icon: "stars",
+            gradient:
+              "linear-gradient(110deg, #090d24 0%, #0f172a 50%, #1e3a8a 100%)",
+            borderColor: "rgba(148,163,184,0.45)",
+          },
+        ];
+
+        // ------------------------------------------------------------------
+        // 4. LÓGICA DE TEMPO
+        // ------------------------------------------------------------------
+        const pad2 = (n) => String(n).padStart(2, "0");
+
+        function getNow() {
+          const d = new Date();
+          return {
+            h: d.getHours(),
+            m: d.getMinutes(),
+            s: d.getSeconds(),
+            totalMin: d.getHours() * 60 + d.getMinutes(),
+            totalSec:
+              d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds(),
+          };
+        }
+
+        // Retorna { current, next, isPrep }
+        // isPrep = estamos nos 10 min antes do próximo horário principal
+        function getActiveState(totalMin) {
+          // Faixas: cada slot fica ativo desde seu triggerMinutes até o triggerMinutes do próximo
+          // Ordem: 02:50→08:49 = 03h, 08:50→11:49 = 09h, ...
+          let idx = 6; // padrão: 24h (23:50–02:49)
+          if (totalMin >= 170 && totalMin < 530) idx = 0;
+          else if (totalMin >= 530 && totalMin < 710) idx = 1;
+          else if (totalMin >= 710 && totalMin < 890) idx = 2;
+          else if (totalMin >= 890 && totalMin < 1070) idx = 3;
+          else if (totalMin >= 1070 && totalMin < 1250) idx = 4;
+          else if (totalMin >= 1250 && totalMin < 1430) idx = 5;
+          else idx = 6;
+
+          const current = SCHEDULE_3X3[idx];
+          const next = SCHEDULE_3X3[(idx + 1) % SCHEDULE_3X3.length];
+          const isPrep =
+            totalMin >= current.triggerMinutes &&
+            totalMin < current.mainMinutes;
+          return { current, next, isPrep };
+        }
+
+        function formatCountdown(totalSec, nextTriggerMin) {
+          let diff = nextTriggerMin * 60 - totalSec;
+          if (diff <= 0) diff += 86400;
+          const h = Math.floor(diff / 3600);
+          const m = Math.floor((diff % 3600) / 60);
+          const s = diff % 60;
+          return `${h}h ${pad2(m)}m ${pad2(s)}s`;
+        }
+
+        // ------------------------------------------------------------------
+        // 5. RENDERIZAÇÃO DO CARD DINÂMICO (PARTE 1)
+        // ------------------------------------------------------------------
+        let _3x3ActiveKey = null;
+
+        function renderBannerAtual(current, isPrep) {
+          const bannerEl = document.getElementById("oracao-banner-atual");
+          const iconEl = document.getElementById("oracao-banner-icon");
+          const timeEl = document.getElementById("oracao-banner-time");
+          const statusEl = document.getElementById("oracao-banner-status");
+          const titleEl = document.getElementById("oracao-banner-title");
+          const subtitleEl = document.getElementById("oracao-banner-subtitle");
+          const refsEl = document.getElementById("oracao-banner-refs");
+          const versesEl = document.getElementById("oracao-banner-verses");
+          const prepAlert = document.getElementById("oracao-prep-alert");
+          const prepText = document.getElementById("oracao-prep-text");
+          if (!bannerEl) return;
+
+          bannerEl.style.background = current.gradient;
+          bannerEl.style.borderColor = current.borderColor;
+          // Animação de fade ao trocar
+          bannerEl.style.opacity = "0";
+          bannerEl.style.transform = "translateY(8px)";
+          requestAnimationFrame(() => {
+            bannerEl.style.transition =
+              "opacity 0.5s ease, transform 0.5s ease";
+            bannerEl.style.opacity = "1";
+            bannerEl.style.transform = "translateY(0)";
+          });
+
+          if (iconEl) iconEl.innerHTML = ICONS_3X3[current.icon] || "";
+          if (timeEl) timeEl.textContent = current.timeLabel;
+
+          if (isPrep) {
+            if (statusEl) {
+              statusEl.textContent = "Preparação (10 min)";
+              statusEl.className =
+                "px-3 py-1 rounded-full text-xs font-bold bg-amber-300 text-slate-900";
+            }
+            if (prepAlert) prepAlert.classList.remove("hidden");
+            if (prepText)
+              prepText.textContent = `Momento de preparação: faltam poucos minutos para as ${current.mainTimeText} — ${current.title}!`;
+          } else {
+            if (statusEl) {
+              statusEl.textContent = "Horário Atual";
+              statusEl.className =
+                "px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/20";
+            }
+            if (prepAlert) prepAlert.classList.add("hidden");
+          }
+
+          if (titleEl) titleEl.textContent = current.title;
+          if (subtitleEl) subtitleEl.textContent = current.subtitle;
+          if (refsEl) refsEl.textContent = current.refs.join(" • ");
+
+          if (versesEl) {
+            versesEl.innerHTML = current.refs
+              .map(
+                (ref) => `
+              <blockquote class="rounded-2xl bg-black/30 border border-white/15 p-4 backdrop-blur-sm">
+                <p class="text-sm sm:text-base text-white/95 italic leading-relaxed">"${VERSES_3X3[ref] || ""}"</p>
+                <footer class="mt-2 text-xs sm:text-sm font-bold text-amber-300 tracking-wide">— ${ref}</footer>
+              </blockquote>
+            `,
+              )
+              .join("");
+          }
+        }
+
+        // ------------------------------------------------------------------
+        // 6. RENDERIZAÇÃO DA AGENDA COMPLETA (PARTE 2 — acordeão)
+        // ------------------------------------------------------------------
+        let _3x3AllExpanded = false;
+
+        function renderSchedule3x3() {
+          const listEl = document.getElementById("oracao-schedule-list");
+          if (!listEl) return;
+
+          listEl.innerHTML = SCHEDULE_3X3.map((item) => {
+            const versesHtml = item.refs
+              .map(
+                (ref) => `
+              <div class="rounded-xl bg-black/35 border border-white/15 p-3.5">
+                <p class="text-sm text-white/95 italic leading-relaxed">"${VERSES_3X3[ref]}"</p>
+                <p class="mt-1.5 text-xs font-bold text-amber-300">— ${ref}</p>
+              </div>
+            `,
+              )
+              .join("");
+
+            return `
+              <article id="oracao-card-${item.id}" data-id="${item.id}"
+                class="rounded-2xl overflow-hidden border transition-all duration-300 shadow-lg hover:brightness-105"
+                style="background: ${item.gradient}; border-color: ${item.borderColor};">
+                <button type="button"
+                  class="w-full text-left p-4 sm:p-5 flex items-center gap-4 focus:outline-none"
+                  aria-expanded="false"
+                  onclick="oracao3x3ToggleCard('${item.id}')">
+                  <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-xl bg-black/30 border border-white/20 flex items-center justify-center">
+                    ${ICONS_3X3[item.icon]}
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-extrabold text-base sm:text-lg text-amber-100 tracking-wide">${item.timeLabel}</span>
+                      <span class="text-amber-200/70 hidden sm:inline">|</span>
+                      <span class="font-bold text-sm sm:text-base text-white tracking-wide">${item.title}</span>
+                      <span id="oracao-badge-${item.id}" class="hidden ml-auto px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-300 text-slate-900 shadow">AGORA</span>
+                    </div>
+                    <p class="mt-0.5 text-sm text-white/85 font-medium">${item.subtitle}</p>
+                    <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-amber-100">
+                      <svg class="w-3.5 h-3.5 text-amber-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                      <span class="font-semibold">${item.refs.join(" • ")}</span>
+                    </div>
+                  </div>
+                  <svg id="oracao-chevron-${item.id}" class="w-5 h-5 text-amber-200 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </button>
+                <div id="oracao-panel-${item.id}" style="display:grid; grid-template-rows:0fr; transition: grid-template-rows 0.35s ease;">
+                  <div style="overflow:hidden;">
+                    <div class="px-4 sm:px-5 pb-4 pt-1 space-y-2.5 border-t border-white/15">
+                      ${versesHtml}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("");
+        }
+
+        window.oracao3x3ToggleCard = function (id, forceState) {
+          const panel = document.getElementById(`oracao-panel-${id}`);
+          const chevron = document.getElementById(`oracao-chevron-${id}`);
+          const btn = panel ? panel.previousElementSibling : null;
+          if (!panel) return;
+          const isOpen = panel.style.gridTemplateRows === "1fr";
+          const shouldOpen = forceState !== undefined ? forceState : !isOpen;
+          panel.style.gridTemplateRows = shouldOpen ? "1fr" : "0fr";
+          if (chevron)
+            chevron.style.transform = shouldOpen
+              ? "rotate(180deg)"
+              : "rotate(0deg)";
+          if (btn) btn.setAttribute("aria-expanded", String(shouldOpen));
+        };
+
+        function highlightActiveCard3x3(activeId) {
+          SCHEDULE_3X3.forEach((item) => {
+            const card = document.getElementById(`oracao-card-${item.id}`);
+            const badge = document.getElementById(`oracao-badge-${item.id}`);
+            if (!card || !badge) return;
+            const isActive = item.id === activeId;
+            if (isActive) {
+              card.style.boxShadow =
+                "0 0 0 2px #fde047, 0 0 24px rgba(245,197,66,0.45), 0 14px 30px rgba(0,0,0,0.45)";
+            } else {
+              card.style.boxShadow = "";
+            }
+            badge.classList.toggle("hidden", !isActive);
+          });
+        }
+
+        // ------------------------------------------------------------------
+        // 7. LOOP PRINCIPAL (1 segundo)
+        // ------------------------------------------------------------------
+        let _3x3PrevKey = null;
+
+        function oracao3x3Tick() {
+          const t = getNow();
+          const { current, next, isPrep } = getActiveState(t.totalMin);
+
+          // Contagem regressiva para o próximo banner (triggerMinutes do próximo)
+          const cdEl = document.getElementById("oracao-countdown");
+          if (cdEl) {
+            const nextH = Math.floor(next.triggerMinutes / 60) % 24;
+            const nextM = next.triggerMinutes % 60;
+            const remaining = formatCountdown(t.totalSec, next.triggerMinutes);
+            cdEl.innerHTML = `Próximo às <strong class="text-amber-300">${pad2(nextH)}:${pad2(nextM)}</strong> — em <strong class="font-mono text-amber-200">${remaining}</strong>`;
+          }
+
+          // Troca o banner do momento apenas quando o slot/estado muda
+          const stateKey = `${current.id}-${isPrep ? "prep" : "main"}`;
+          if (stateKey !== _3x3PrevKey) {
+            _3x3PrevKey = stateKey;
+            renderBannerAtual(current, isPrep);
+            highlightActiveCard3x3(current.id);
+          }
+        }
+
+        // ------------------------------------------------------------------
+        // 8. BOTÃO "EXPANDIR TODOS"
+        // ------------------------------------------------------------------
+        function bindToggleAll() {
+          const btn = document.getElementById("oracao-toggle-all");
+          if (!btn) return;
+          btn.addEventListener("click", () => {
+            _3x3AllExpanded = !_3x3AllExpanded;
+            SCHEDULE_3X3.forEach((item) =>
+              window.oracao3x3ToggleCard(item.id, _3x3AllExpanded),
+            );
+            btn.textContent = _3x3AllExpanded
+              ? "Recolher todos os versículos"
+              : "Expandir todos os versículos";
+          });
+        }
+
+        // ------------------------------------------------------------------
+        // 9. INICIALIZAÇÃO
+        // ------------------------------------------------------------------
+        window._iniciarOracao3x3 = function () {
+          renderSchedule3x3();
+          oracao3x3Tick();
+          setInterval(oracao3x3Tick, 1000);
+          bindToggleAll();
+        };
+      })();
+
       window.addEventListener("DOMContentLoaded", () => {
         const savedTheme = localStorage.getItem("theme");
         if (savedTheme === "dark") {
@@ -3850,6 +4452,7 @@
           document.documentElement.classList.add("light");
           document.documentElement.classList.remove("dark");
         }
+        window._iniciarOracao3x3();
         initApp();
 
         // ─── Registra o Service Worker (PWA) ─────────────────────────────────
